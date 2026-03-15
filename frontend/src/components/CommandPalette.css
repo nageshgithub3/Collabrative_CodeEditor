@@ -1,0 +1,145 @@
+.command-palette-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    padding-top: 15vh;
+}
+
+.command-palette-modal {
+    width: 600px;
+    max-height: 480px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--border-color);
+    animation: slideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.search-container {
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+}
+
+.search-icon {
+    color: var(--text-muted);
+}
+
+.command-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    outline: none;
+    font-family: var(--font-sans);
+}
+
+.kbd-hint {
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    color: var(--text-muted);
+    font-weight: 700;
+}
+
+.results-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+}
+
+.command-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.1s ease;
+}
+
+.command-item.selected {
+    background: var(--color-primary);
+    color: white;
+}
+
+.command-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.command-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: var(--bg-glass-light);
+    border-radius: 6px;
+    font-size: 1.1rem;
+}
+
+.command-item.selected .command-icon {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.command-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.command-label {
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.command-category {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.command-item.selected .command-category {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.command-shortcut {
+    font-size: 0.75rem;
+    opacity: 0.6;
+    font-family: var(--font-mono);
+}
+
+.no-results {
+    padding: 32px;
+    text-align: center;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.command-palette-footer {
+    padding: 8px 16px;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 16px;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
